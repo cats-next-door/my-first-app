@@ -3,28 +3,27 @@ import streamlit as st
 
 st.title("⏱️ เกมเติมศัพท์จับเวลา")
 
-# 1. กำหนดค่าเริ่มต้นใน session_state ถ้ายังไม่มี
+# 1. กำหนดค่าเริ่มต้นใน session_state ถ้ายังไม่มี (แก้ไขให้ตรงข้อ 1-10)
 if "ans1_val" not in st.session_state:
     st.session_state.ans1_val = ""
 if "ans2_val" not in st.session_state:
     st.session_state.ans2_val = ""
 if "ans3_val" not in st.session_state:
-    st.session_state.ans2_val = ""
+    st.session_state.ans3_val = ""
 if "ans4_val" not in st.session_state:
-    st.session_state.ans2_val = ""
+    st.session_state.ans4_val = ""
 if "ans5_val" not in st.session_state:
-    st.session_state.ans2_val = ""
+    st.session_state.ans5_val = ""
 if "ans6_val" not in st.session_state:
-    st.session_state.ans2_val = ""
+    st.session_state.ans6_val = ""
 if "ans7_val" not in st.session_state:
-    st.session_state.ans2_val = ""
+    st.session_state.ans7_val = ""
 if "ans8_val" not in st.session_state:
-    st.session_state.ans2_val = ""
+    st.session_state.ans8_val = ""
 if "ans9_val" not in st.session_state:
-    st.session_state.ans2_val = ""
+    st.session_state.ans9_val = ""
 if "ans10_val" not in st.session_state:
-    st.session_state.ans2_val = ""
-
+    st.session_state.ans10_val = ""
 
 
 # 📌 ฟังก์ชันเคลียร์ค่าเมื่อกดปุ่มเริ่มใหม่
@@ -46,8 +45,9 @@ def reset_game():
 # ----------------------------------------------------
 # 📌 ฟังก์ชัน MessageBox (Dialog)
 # ----------------------------------------------------
+# แก้ไข: เพิ่มพารามิเตอร์ ans3 ถึง ans10 ให้ครบ
 @st.dialog("📊 สรุปผลการเล่นเกม")
-def show_result_dialog(ans1, ans2):
+def show_result_dialog(ans1, ans2, ans3, ans4, ans5, ans6, ans7, ans8, ans9, ans10):
     st.balloons()
     score = 0
 
@@ -68,60 +68,66 @@ def show_result_dialog(ans1, ans2):
     else:
         st.error(f"❌ ข้อ 2: ยังไม่ถูกต้อง (คุณตอบ '{u_ans2}')")
 
-    # ✏️ [พื้นที่สำหรับนักเรียน]: เพิ่มตรวจข้อ 3, 4 ตรงนี้
-    
-    u_ans2 = ans3.strip().lower()
-    u_ans2 = ans4.strip().lower()
-    u_ans2 = ans5.strip().lower()
-    u_ans2 = ans6.strip().lower()
-    u_ans2 = ans7.strip().lower()
-    u_ans2 = ans8.strip().lower()
-    u_ans2 = ans9.strip().lower()
-    u_ans2 = ans10.strip().lower()
-    
-            # ตรวจข้อ 
+    # แก้ไข: เปลี่ยนชื่อตัวแปรให้ตรงข้อ 3-10
+    u_ans3 = ans3.strip().lower()
+    u_ans4 = ans4.strip().lower()
+    u_ans5 = ans5.strip().lower()
+    u_ans6 = ans6.strip().lower()
+    u_ans7 = ans7.strip().lower()
+    u_ans8 = ans8.strip().lower()
+    u_ans9 = ans9.strip().lower()
+    u_ans10 = ans10.strip().lower()
+
+    # ตรวจข้อ 3
     if u_ans3 == "pen":
         st.success("✅ ข้อ 3: ถูกต้อง")
         score += 1
     else:
         st.error(f"❌ ข้อ 3: ยังไม่ถูกต้อง (คุณตอบ '{u_ans3}')")
 
+    # ตรวจข้อ 4
     if u_ans4 == "banana":
         st.success("✅ ข้อ 4: ถูกต้อง")
         score += 1
     else:
         st.error(f"❌ ข้อ 4: ยังไม่ถูกต้อง (คุณตอบ '{u_ans4}')")
 
+    # ตรวจข้อ 5
     if u_ans5 == "books":
         st.success("✅ ข้อ 5: ถูกต้อง")
         score += 1
     else:
         st.error(f"❌ ข้อ 5: ยังไม่ถูกต้อง (คุณตอบ '{u_ans5}')")
 
+    # ตรวจข้อ 6
     if u_ans6 == "scissors":
         st.success("✅ ข้อ 6: ถูกต้อง")
         score += 1
     else:
         st.error(f"❌ ข้อ 6: ยังไม่ถูกต้อง (คุณตอบ '{u_ans6}')")
 
+    # ตรวจข้อ 7
     if u_ans7 == "backpack":
         st.success("✅ ข้อ 7: ถูกต้อง")
         score += 1
     else:
         st.error(f"❌ ข้อ 7: ยังไม่ถูกต้อง (คุณตอบ '{u_ans7}')")
 
-    if u_a8s8 == "glasses":
-        st.success("✅ ข้อ 7: ถูกต้อง")
+    # ตรวจข้อ 8 (แก้ไขคำผิด u_a8s8 -> u_ans8 และข้อความ ข้อ 7 -> ข้อ 8)
+    if u_ans8 == "glasses":
+        st.success("✅ ข้อ 8: ถูกต้อง")
         score += 1
     else:
         st.error(f"❌ ข้อ 8: ยังไม่ถูกต้อง (คุณตอบ '{u_ans8}')")
 
+    # ตรวจข้อ 9
     if u_ans9 == "watermelon":
         st.success("✅ ข้อ 9: ถูกต้อง")
         score += 1
     else:
         st.error(f"❌ ข้อ 9: ยังไม่ถูกต้อง (คุณตอบ '{u_ans9}')")
 
+    # ตรวจข้อ 10
     if u_ans10 == "alarm clock":
         st.success("✅ ข้อ 10: ถูกต้อง")
         score += 1
@@ -167,8 +173,6 @@ ans2 = st.text_input(
 st.session_state.ans1_val = ans1
 st.session_state.ans2_val = ans2
 
-# ✏️ [พื้นที่สำหรับนักเรียน]: เพิ่มข้อ 3, 4 ตรงนี้
-
 ans3 = st.text_input(
     "ข้อ 3: Jack can't write without a `_ e n`. 🖊️",
     value=st.session_state.ans3_val,
@@ -209,14 +213,15 @@ ans10 = st.text_input(
     value=st.session_state.ans10_val,
 )
 
-st.session_state.ans2_val = ans3
-st.session_state.ans2_val = ans4
-st.session_state.ans2_val = ans5
-st.session_state.ans2_val = ans6
-st.session_state.ans2_val = ans7
-st.session_state.ans2_val = ans8
-st.session_state.ans2_val = ans9
-st.session_state.ans2_val = ans10
+# แก้ไข: บันทึกค่าลง session_state ให้ตรงข้อ 3-10
+st.session_state.ans3_val = ans3
+st.session_state.ans4_val = ans4
+st.session_state.ans5_val = ans5
+st.session_state.ans6_val = ans6
+st.session_state.ans7_val = ans7
+st.session_state.ans8_val = ans8
+st.session_state.ans9_val = ans9
+st.session_state.ans10_val = ans10
 
 # 4. ปุ่มส่งคำตอบ
 if "start" in st.session_state and not st.session_state.get("is_ended", False):
